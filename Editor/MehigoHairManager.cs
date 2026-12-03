@@ -678,10 +678,9 @@ public class MehigoHairGeneratorV4 : EditorWindow
                             hair.icon,
                             owner.GetDefaultHairstyleIcon()
                         ),
-                        type = hair.blendShapes.Count == 0 &&
-                               hair.materialPresets.Count <= 1
-                            ? PreviewControlType.Toggle
-                            : PreviewControlType.SubMenu,
+                        type = HasHairStyleSubMenu(hair)
+                            ? PreviewControlType.SubMenu
+                            : PreviewControlType.Toggle,
                         hairIndex = i,
                         stateKey = $"Hair_{i}"
                     });
@@ -5578,6 +5577,11 @@ public class MehigoHairGeneratorV4 : EditorWindow
         return installer;
     }
 
+    private static bool HasHairStyleSubMenu(HairEntry hair)
+    {
+        return hair.blendShapes.Count > 0 || hair.materialPresets.Count > 1;
+    }
+
     private VRCExpressionsMenu CreateHairRootMenu()
     {
         List<VRCExpressionsMenu.Control> controls =
@@ -5587,7 +5591,7 @@ public class MehigoHairGeneratorV4 : EditorWindow
         {
             HairEntry hair = hairs[i];
 
-            if (hair.blendShapes.Count == 0)
+            if (!HasHairStyleSubMenu(hair))
             {
                 controls.Add(
                     new VRCExpressionsMenu.Control
